@@ -3,6 +3,7 @@ nazev: První injekce za mnou. A dalších mě čeká spousta
 slug: ockovani
 cislo: 3
 datum: 2026-12-03
+og_stred: 0.85
 popis: Moje první očkování před rokem dobrovolnictví: jak to proběhlo, kolik stojí, kde se dá v Plzni očkovat a jak získat příspěvek od VZP.
 perex: Injekce nesnáším. A přesto jsem se dnes (ve čtvrtek 3. prosince) ráno posadil do čekárny očkovacího centra, protože před rokem v Africe, Asii či jinde ve světě se bez očkování neobejdu.
 ---

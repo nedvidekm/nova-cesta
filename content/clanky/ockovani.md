@@ -7,6 +7,9 @@ popis: Moje první očkování před rokem dobrovolnictví: jak to proběhlo, ko
 perex: Injekce nesnáším. A přesto jsem se dnes (ve čtvrtek 3. prosince) ráno posadil do čekárny očkovacího centra, protože před rokem v Africe, Asii či jinde ve světě se bez očkování neobejdu.
 ---
 
+![Michal ukazuje náplast na rameni po očkování](ockovani-naplast.jpg)
+*Fotka, na kterou jsem v ordinaci zapomněl, vznikla až potom.*
+
 ## Proč už teď, když ještě nevím kam
 
 Kam přesně pojedu, se dozvím až v únoru. Kamarádi, kteří hodně cestují, mi ale poradili, ať jdu na očkování hned, a důvodem byla hlavně pojišťovna. Zdravotní pojišťovny na očkování před cestou přispívají, jenže vždy jen v rámci jednoho kalendářního roku. Když část očkování stihnu ještě v prosinci a zbytek v novém roce, dostanu příspěvek dvakrát: za rok 2026 i za rok 2027.
@@ -17,15 +20,27 @@ A je tu i druhý důvod. Některé vakcíny se dávají ve více dávkách s ods
 
 Objednával jsem se na Zdravotní ústav v Plzni a hned první zjištění: volný termín byl zhruba za čtrnáct dní, dřív to nešlo. Kdo chce stihnout očkování ještě letos, nemá na co čekat.
 
-V čekárně jsem dlouho neseděl. Zavolali mě přesně na čas a během pár minut jsem měl hotovo. Měl jsem v plánu se u toho vyfotit, ať mám na blog pořádnou fotku. Jenže jakmile jsem uviděl jehlu, úplně mi to vypadlo z hlavy. Injekce znám, třeba z odběrů krve. Jenže v ordinaci cestovní medicíny jsem byl poprvé a vůbec jsem nevěděl, jak to tam probíhá. Byl jsem hrozně vyplašený. Sestra mi říkala, ať se uvolním, že mi to píchne do svalu. Jenže to se snadno řekne. U mě to vždycky vypadá stejně: přestanu dýchat, celý skoprním a čekám, kdy to bodne. Uvolnit se je pro mě v tu chvíli skoro nemožné. Samotné vpichy nakonec proběhly bez problémů a v pohodě. Všichni v ordinaci byli úplně v klidu, šlo to ráz na ráz a já byl venku dřív, než jsem se stačil pořádně bát.
+V čekárně jsem dlouho neseděl, zavolali mě přesně na čas. Hned při vstupu do ordinace po mně sestřička chtěla kartičku pojištěnce a očkovací průkaz. Musel jsem přiznat, že očkovací průkaz jsem doma nenašel. Asi jsem ho nikdy neměl, možná jen jako dítě. A tak mi založili nový.
 
-Dostal jsem dvě vakcíny: proti **břišnímu tyfu** a první dávku proti **žloutence typu A a B**. A k tomu nový očkovací průkaz, kam se mi teď budou zapisovat všechna další očkování.
+Pak přišlo na řadu samotné očkování. Injekce znám, třeba z odběrů krve. V ordinaci cestovní medicíny jsem ale byl poprvé a vůbec jsem nevěděl, jak to tam probíhá. Byl jsem hrozně vyplašený. Měl jsem v plánu se u toho vyfotit, ať mám na blog pořádnou fotku. Jenže jakmile jsem uviděl jehlu, úplně mi to vypadlo z hlavy.
+
+Sestra mi říkala, ať se uvolním, že mi to píchne do svalu. Jenže to se snadno řekne. U mě to vždycky vypadá stejně: přestanu dýchat, celý skoprním a čekám, kdy to bodne. Uvolnit se je pro mě v tu chvíli skoro nemožné.
+
+Samotné vpichy nakonec proběhly bez problémů a v pohodě. Všichni v ordinaci byli úplně v klidu, šlo to ráz na ráz a během pár minut jsem měl hotovo. Byl jsem venku dřív, než jsem se stačil pořádně bát.
+
+Dostal jsem dvě vakcíny: proti **břišnímu tyfu** a první dávku proti **žloutence typu A a B**. A k tomu ten úplně nový očkovací průkaz, kam se mi teď budou zapisovat všechna další očkování.
+
+![Očkovací průkaz pro dospělé](ockovaci-prukaz.jpg)
+*Můj nový očkovací průkaz.*
 
 Kdo injekce nesnáší jako já, toho asi nepotěší, že mě jich v nejbližších měsících čeká ještě spousta. Beru to jako první malou zkoušku odvahy před cestou.
 
 ## Co mě ještě čeká
 
 **Druhá dávka žloutenky A+B v lednu**, třetí zhruba za půl roku po první. Kombinovaná vakcína se dává ve třech dávkách.
+
+![Záznam o očkování proti žloutence A+B v očkovacím průkazu](ockovaci-zaznam.jpg)
+*První zápis: žloutenka A+B, 3. prosince 2026.*
 
 **Tetanus.** Mám si zjistit, kdy jsem byl naposledy očkovaný. Dospělí se proti tetanu přeočkovávají každých 10 až 15 let a termíny hlídá praktický lékař, takže se zeptám u něj.
 
@@ -42,6 +57,13 @@ Kdo injekce nesnáší jako já, toho asi nepotěší, že mě jich v nejbližš
 **Zdravotní ústav, Očkování a cestovní medicína Plzeň.** Tam jsem byl já. Purkyňův pavilon, 17. listopadu 1926/1, kousek od transfuzního oddělení. Objednává se přednostně on-line přes rezervační systém na jejich webu, nebo na telefonu 371 408 502. Počítejte s volným termínem zhruba za dva týdny. Ordinuje v pondělí a ve středu 8–11 a 12–15 hodin, v úterý a ve čtvrtek 8–12 hodin. Očkuje i proti žluté zimnici. Vzteklinu v on-line objednávce nenabízí.
 
 **FN Plzeň-Bory, Centrum pro cestovní medicínu.** Edvarda Beneše 1128/13, pavilon 61, 3. patro. Objednání jen telefonicky na 377 401 145 nebo 377 401 146 (pondělí až pátek 7–12 a 12:30–15:30 hodin). Nabízí i vzteklinu a vystavuje certifikát o žluté zimnici.
+
+### Po očkování
+
+Na zadní straně očkovacího průkazu jsou praktické rady. Po očkování je dobré počkat 30 minut v čekárně, kdyby se objevila reakce. Následujících 3 až 7 dní omezit náročné aktivity. Další očkování jde nejdříve za 14 až 30 dní, takže se vakcíny nedají naplánovat všechny najednou. A v den očkování se nedoporučuje víc alkoholu, opalování, sauna ani solárium. Ochrana nastupuje zhruba dva týdny po očkování.
+
+![Zadní strana očkovacího průkazu s radami, co dělat po očkování](ockovaci-prukaz-rady.jpg)
+*Rady na zadní straně očkovacího průkazu.*
 
 ### Kolik to stojí
 

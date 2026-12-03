@@ -612,7 +612,12 @@ def main():
     nadpis = hero.get("nadpis") or f"{cfg['nazev']}: {cfg['podtitul']}"
     postaveno = {c["slug"] for c in clanky}   # stránky, které v tomhle sestavení existují
     resim = []
-    for x in cfg.get("prave_resim", []):
+    ted = dt.datetime.now(PRAHA)
+    def plati(x):
+        # "od"/"do" = datum; položka se ukáže / zmizí v den v čase vydání (18:00 Praha)
+        hranice = lambda d: dt.datetime.fromisoformat(d + "T" + VYDANI_V).replace(tzinfo=PRAHA)
+        return (not x.get("od") or ted >= hranice(x["od"])) and (not x.get("do") or ted < hranice(x["do"]))
+    for x in filter(plati, cfg.get("prave_resim", [])):
         if x.get("clanek") in postaveno:
             resim.append(f'<li><a href="clanky/{x["clanek"]}/">{spojky(e(x["text"]))}</a></li>')
         elif x.get("stranka"):

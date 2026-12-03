@@ -478,11 +478,11 @@ def main():
         og = og_web
         if c.get("foto"):
             foto = obrazek_html(c["foto"], c.get("foto_alt", ""), c.get("foto_popisek", ""), pre, lazy=False)
-            og = og_obrazek(c["foto"], c["slug"])
+            og = og_obrazek(c["foto"], c["slug"], centering=(0.5, float(c.get("og_stred", 0.4))))
         else:
             m = re.search(r"\]\(([^)\s]+\.jpe?g)", c["telo"])
             if m:
-                og = og_obrazek(m.group(1), c["slug"])
+                og = og_obrazek(m.group(1), c["slug"], centering=(0.5, float(c.get("og_stred", 0.4))))
         koncept = '<span class="koncept">koncept</span>' if c.get("koncept") == "ano" else ""
         prehled = prehled_html(c, pre)
         obsah = f"""{kurz_html(cfg, pre, ukazat)}

@@ -16,18 +16,46 @@
   },
   "prave_resim": [
     {
-      "text": "Odpočívám po prvním očkování",
-      "clanek": "ockovani"
+      "text": "Mám za sebou první očkování na cestu",
+      "clanek": "ockovani",
+      "do": "2026-12-03"
     },
     {
-      "text": "Chystám se na druhý kurz v Praze: koukám na filmy, čtu dopisy dobrovolníků a vyrábím anonymní vánoční dárek"
+      "text": "Napsal jsem o prvním kurzu v Ostravě",
+      "clanek": "vikend-1-ostrava",
+      "do": "2026-12-03"
+    },
+    {
+      "text": "Spustil jsem transparentní účet na cestu",
+      "stranka": "podporit",
+      "do": "2026-12-03"
+    },
+    {
+      "text": "Rozdýchávám první očkování. Bolí mě obě ruce, takže zatím mávám jen opatrně",
+      "clanek": "ockovani",
+      "od": "2026-12-03"
+    },
+    {
+      "text": "Chystám se na druhý kurz v Praze: čeká mě filmový maraton, hromádka dopisů od dobrovolníků a výroba tajného vánočního dárku. Pšt!",
+      "od": "2026-12-03"
     },
     {
       "text": "Zjišťuju, jak to bude se zdravotním pojištěním",
-      "clanek": "zdravotni-pojisteni"
+      "clanek": "zdravotni-pojisteni",
+      "do": "2026-12-03"
     },
     {
-      "text": "Čekám na únor: dozvím se, jestli mě vyberou a kam pojedu"
+      "text": "Luštím, jak to bude se zdravotním pojištěním, když budu rok pryč. Zatím vede pojišťovna",
+      "clanek": "zdravotni-pojisteni",
+      "od": "2026-12-03"
+    },
+    {
+      "text": "Čekám na únor: dozvím se, jestli mě vyberou a kam pojedu",
+      "do": "2026-12-03"
+    },
+    {
+      "text": "Odpočítávám do února: dozvím se, jestli mě vyberou a kam pojedu. Nehty si zatím nekoušu",
+      "od": "2026-12-03"
     }
   ],
   "podpora": {

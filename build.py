@@ -278,7 +278,10 @@ def stav_sbirky_html(cfg):
     if cfg.get("teplomer_url"):
         try:
             with urllib.request.urlopen(cfg["teplomer_url"], timeout=15) as r:
-                vyb = max(vyb, int(float(json.loads(r.read().decode()).get("vybrano", 0))))
+                d = json.loads(r.read().decode())
+            vyb = max(vyb, int(float(d.get("vybrano", 0))))
+            if d.get("kdy"):   # datum poslední kontroly účtu skriptem
+                p = dict(p, aktualizovano=dt.datetime.fromisoformat(d["kdy"].replace("Z", "+00:00")).astimezone(PRAHA).date().isoformat())
         except Exception as x:
             print("Teploměr: skript neodpověděl, použita hodnota z web.json:", x)
     if not cil:

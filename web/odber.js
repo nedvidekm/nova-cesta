@@ -81,15 +81,19 @@
   }
   fetch(box.dataset.url).then(function (r) { return r.json(); }).then(function (d) {
     nahlas(d && d.ok, d && d.vybrano, d && d.ok ? '' : 'odpoved bez ok');
-    if (!d || !d.ok || !(d.vybrano > stare)) return;
+    if (!d || !d.ok) return;
+    var pozn = box.querySelector('.sbirka-pozn');
+    var mesice = ['ledna','února','března','dubna','května','června','července','srpna','září','října','listopadu','prosince'];
+    var kdy = d.kdy ? new Date(d.kdy) : new Date();
+    var datum = ' · stav k ' + kdy.getDate() + '. ' + mesice[kdy.getMonth()] + ' ' + kdy.getFullYear();
+    // datum poslední kontroly účtu ukázat vždy, i když se částka nezměnila
+    if (!(d.vybrano > stare)) { pozn.textContent = pozn.textContent.replace(/ · stav k .*$/, '') + datum; return; }
     var v = d.vybrano, presne = v * 100 / cil, pct = Math.min(100, Math.round(presne));
     var txt = (presne > 0 && presne < 10 && presne !== Math.floor(presne)) ? presne.toFixed(1).replace('.', ',') : String(pct);
     box.querySelector('.sbirka-cisla b').textContent = kc(v);
     var pruh = box.querySelector('.sbirka-pruh');
     pruh.setAttribute('aria-label', 'Vybráno ' + txt + ' % z cíle ' + kc(cil));
     pruh.querySelector('span').style.width = Math.max(pct, 1) + '%';
-    var kdy = d.kdy ? new Date(d.kdy) : new Date();
-    var mesice = ['ledna','února','března','dubna','května','června','července','srpna','září','října','listopadu','prosince'];
-    box.querySelector('.sbirka-pozn').textContent = 'Vybráno ' + txt + ' % · stav k ' + kdy.getDate() + '. ' + mesice[kdy.getMonth()] + ' ' + kdy.getFullYear();
+    pozn.textContent = 'Vybráno ' + txt + ' %' + datum;
   }).catch(function (x) { nahlas(false, 0, String(x && x.message || x)); });
 })();

@@ -442,7 +442,7 @@ def main():
         if d["druh"] == "zapisky":
             t = f"Krátký zápisek · {datum_cesky(d['datum'])}"
         else:
-            t = f"Článek {e(d.get('cislo', ''))} · {datum_cesky(d['datum'])}"
+            t = f"Článek · {datum_cesky(d['datum'])}"
         return t + (" · koncept" if d.get("koncept") == "ano" else "")
 
     def prehled_html(c, pre):
@@ -490,7 +490,7 @@ def main():
         obsah = f"""{kurz_html(cfg, pre, ukazat)}
 
 <article class="wrap">
-  <div class="meta">Článek {e(c.get('cislo', ''))} · <time datetime="{c['datum']}">{datum_cesky(c['datum'])}</time>{koncept}</div>
+  <div class="meta">Článek · <time datetime="{c['datum']}">{datum_cesky(c['datum'])}</time>{koncept}</div>
   <h1>{spojky(e(c['nazev']))}</h1>
   <p class="perex">{spojky(e(c['perex']))}</p>
   {foto}
@@ -579,7 +579,7 @@ def main():
             text = prvni_odstavec(dict(c, telo=kontakt_md(c["telo"], cfg)))
             dal = f'<a class="dal" href="{odkaz}" aria-label="Číst zápisek {e(c["nazev"])}">Číst dál →</a>'
         else:
-            hlava = f"""<div class="meta">Článek {e(c.get('cislo', ''))} · <time datetime="{c['datum']}">{datum_cesky(c['datum'])}</time>{koncept}</div>
+            hlava = f"""<div class="meta">Článek · <time datetime="{c['datum']}">{datum_cesky(c['datum'])}</time>{koncept}</div>
     <a class="nadpis" href="{odkaz}">{spojky(e(c['nazev']))}</a>"""
             text = f"<p>{spojky(e(c['perex']))}</p>"
             dal = f'<a class="dal" href="{odkaz}" aria-label="Číst článek {e(c["nazev"])}">Číst dál →</a>'

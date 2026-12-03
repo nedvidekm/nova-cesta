@@ -113,7 +113,9 @@ def og_obrazek(zdroj, slug, centering=(0.5, 0.4)):
     im = ImageOps.fit(im, (1200, 630), centering=centering)
     jmeno = f"og-{slug}.jpg"
     im.save(VYSTUP / "fotky" / jmeno, "JPEG", quality=82, optimize=True)
-    return f"fotky/{jmeno}"
+    # verze podle obsahu: když se náhled změní, změní se adresa a Facebook nepoužije starou kopii
+    verze = hashlib.md5((VYSTUP / "fotky" / jmeno).read_bytes()).hexdigest()[:8]
+    return f"fotky/{jmeno}?v={verze}"
 
 
 def nahled_karty(c):

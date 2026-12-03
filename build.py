@@ -128,7 +128,7 @@ def nahled_karty(c):
         alt, zdroj = m.group(1), m.group(2)
     jmeno = f"karta-{Path(zdroj).stem}.jpg"
     im = Image.open(VYSTUP / "fotky" / (Path(zdroj).stem + ".jpg"))
-    ImageOps.fit(im, (640, 480), centering=(0.5, 0.4)).save(VYSTUP / "fotky" / jmeno, "JPEG", quality=80, optimize=True, progressive=True)
+    ImageOps.fit(im, (640, 480), centering=(0.5, float(c.get("og_stred", 0.4)))).save(VYSTUP / "fotky" / jmeno, "JPEG", quality=80, optimize=True, progressive=True)
     return jmeno, alt
 
 
@@ -570,7 +570,8 @@ def main():
         koncept = '<span class="koncept">koncept</span>' if c.get("koncept") == "ano" else ""
         odkaz = f"{'zapisky' if druh == 'zapisek' else 'clanky'}/{c['slug']}/"
         nahled = nahled_karty(c)
-        foto = (f'<a class="nahled" href="{odkaz}" tabindex="-1" aria-hidden="true"><img src="fotky/{nahled[0]}" width="640" height="480" alt="" loading="lazy" decoding="async"></a>'
+        stred_css = f' style="object-position:50% {float(c["og_stred"]) * 100:.0f}%"' if c.get("og_stred") else ""
+        foto = (f'<a class="nahled" href="{odkaz}" tabindex="-1" aria-hidden="true"><img src="fotky/{nahled[0]}" width="640" height="480" alt="" loading="lazy" decoding="async"{stred_css}></a>'
                 if nahled else "")
         if druh == "zapisek":
             hlava = f"""<div class="meta">Krátký zápisek · <time datetime="{c['datum']}">{datum_cesky(c['datum'])}</time>{koncept}</div>
@@ -599,7 +600,9 @@ def main():
     # z plánů vypadne, co už je mezi koncepty nebo co už vyšlo
     hotove = {k["nazev"] for k in vsechny_koncepty} | {d["nazev"] for d in venku if d.get("koncept") != "ano"}
     plan = [{"nazev": k["nazev"], "datum": k["datum"], "kdy": bez_roku(k["datum"]),
-             "druh": "krátký zápisek" if k.get("je_zapisek") else "článek"} for k in vsechny_koncepty]
+             "druh": "krátký zápisek" if k.get("je_zapisek") else "článek"} for k in vsechny_koncepty
+            if re.fullmatch(r"\d{4}-\d{2}-\d{2}", k.get("datum", "")) and
+            dt.datetime.fromisoformat(k["datum"] + "T" + VYDANI_V).replace(tzinfo=PRAHA) > dt.datetime.now(PRAHA)]
     plan += [dict(x, druh="článek") for x in cfg["pripravuji"] if x["nazev"] not in hotove]
     plan.sort(key=lambda x: x["datum"])
     pripravuji = "".join(f'<li class="plan"><span class="nazev">{e(x["nazev"])}</span><small>{e(x["kdy"])} · {x["druh"]}</small></li>'

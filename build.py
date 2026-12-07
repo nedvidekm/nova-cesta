@@ -292,11 +292,18 @@ def stav_sbirky_html(cfg):
     presne = vyb * 100 / cil
     pct_text = f"{presne:.1f}".replace(".", ",") if 0 < presne < 10 and presne != int(presne) else str(pct)
     kdy = f" · stav k {datum_cesky(p['aktualizovano'])}" if p.get("aktualizovano") else ""
+    # hned při vykreslení schovat uložené číslo a ukázat „Načítám…“, dokud odber.js nedotáhne aktuální stav ze skriptu
+    nacitani = ("<script>(function(b){if(!window.fetch||/^(localhost|127\\.)/.test(location.hostname))return;"
+                "b.dataset.zaloha=b.innerHTML;b.classList.add('nacita');"
+                "b.querySelector('.sbirka-cisla b').textContent='Načítám…';"
+                "b.querySelector('.sbirka-pruh span').style.width='0';"
+                "b.querySelector('.sbirka-pozn').textContent='Načítám aktuální stav účtu'})"
+                "(document.currentScript.previousElementSibling)</script>") if cfg.get("teplomer_url") else ""
     return f"""<div class="sbirka" data-cil="{cil}" data-vybrano="{vyb}" data-url="{e(cfg.get('teplomer_url', ''))}">
   <p class="sbirka-cisla"><b>{kc(vyb)}</b> <span>z cíle {kc(cil)}</span></p>
   <div class="sbirka-pruh" role="img" aria-label="Vybráno {pct_text} % z cíle {kc(cil)}"><span style="width:{max(pct, 1) if vyb else 0}%"></span></div>
   <p class="sbirka-pozn">Vybráno {pct_text} %{kdy}</p>
-</div>"""
+</div>{nacitani}"""
 
 
 def ucet_html(cfg):

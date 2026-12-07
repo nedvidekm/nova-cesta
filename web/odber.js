@@ -79,21 +79,26 @@
         '&chyba=' + encodeURIComponent(chyba || '') + '&str=' + encodeURIComponent(location.pathname), { mode: 'no-cors' }).catch(function () {});
     } catch (x) {}
   }
+  // když skript neodpoví, vrátit číslo z posledního sestavení webu
+  function zaloha() {
+    if (box.dataset.zaloha && box.classList.contains('nacita')) { box.innerHTML = box.dataset.zaloha; box.classList.remove('nacita'); }
+  }
+  var casovac = setTimeout(zaloha, 10000);
   fetch(box.dataset.url).then(function (r) { return r.json(); }).then(function (d) {
     nahlas(d && d.ok, d && d.vybrano, d && d.ok ? '' : 'odpoved bez ok');
-    if (!d || !d.ok) return;
-    var pozn = box.querySelector('.sbirka-pozn');
+    if (!d || !d.ok) { clearTimeout(casovac); zaloha(); return; }
+    clearTimeout(casovac);
+    box.classList.remove('nacita');
     var mesice = ['ledna','února','března','dubna','května','června','července','srpna','září','října','listopadu','prosince'];
     var kdy = d.kdy ? new Date(d.kdy) : new Date();
     var datum = ' · stav k ' + kdy.getDate() + '. ' + mesice[kdy.getMonth()] + ' ' + kdy.getFullYear();
-    // datum poslední kontroly účtu ukázat vždy, i když se částka nezměnila
-    if (!(d.vybrano > stare)) { pozn.textContent = pozn.textContent.replace(/ · stav k .*$/, '') + datum; return; }
-    var v = d.vybrano, presne = v * 100 / cil, pct = Math.min(100, Math.round(presne));
+    // částka jen přibývá: nikdy méně než číslo z posledního sestavení
+    var v = Math.max(Number(d.vybrano) || 0, stare), presne = v * 100 / cil, pct = Math.min(100, Math.round(presne));
     var txt = (presne > 0 && presne < 10 && presne !== Math.floor(presne)) ? presne.toFixed(1).replace('.', ',') : String(pct);
     box.querySelector('.sbirka-cisla b').textContent = kc(v);
     var pruh = box.querySelector('.sbirka-pruh');
     pruh.setAttribute('aria-label', 'Vybráno ' + txt + ' % z cíle ' + kc(cil));
-    pruh.querySelector('span').style.width = Math.max(pct, 1) + '%';
-    pozn.textContent = 'Vybráno ' + txt + ' %' + datum;
-  }).catch(function (x) { nahlas(false, 0, String(x && x.message || x)); });
+    pruh.querySelector('span').style.width = (v ? Math.max(pct, 1) : 0) + '%';
+    box.querySelector('.sbirka-pozn').textContent = 'Vybráno ' + txt + ' %' + datum;
+  }).catch(function (x) { clearTimeout(casovac); zaloha(); nahlas(false, 0, String(x && x.message || x)); });
 })();

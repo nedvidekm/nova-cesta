@@ -3,8 +3,8 @@ nazev: "Vytrvat"
 slug: priprava-praha
 cislo: 6
 datum: 2026-12-10
-popis: Otázka, která mě nepouští, chvíle, kdy jsem to chtěl vzdát, a proč přesto pokračuju v přípravě na druhý víkendový kurz.
-perex: Otázka, která mě nepouští, chvíle, kdy jsem to chtěl vzdát, a proč přesto pokračuju v přípravě na druhý víkendový kurz.
+popis: Blíží se mi čtyřicítka, většina programů končí u třiceti a cesta stojí desítky tisíc. Proč přesto pokračuju a co mi daly dopisy dobrovolníků z Keni, Ekvádoru a Indie.
+perex: Blíží se mi čtyřicítka, většina programů končí u třiceti a cesta stojí desítky tisíc. Proč přesto pokračuju a co mi daly dopisy dobrovolníků z Keni, Ekvádoru a Indie.
 ---
 
 ![Pilka, svěrák a piliny na konferenčním stolku](darek-dilna.jpg)

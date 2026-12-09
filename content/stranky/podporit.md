@@ -21,6 +21,8 @@ Letenky, očkování, pojištění a další výdaje si budu hradit sám. Pokud 
 
 Je to orientační cíl, ne strop. Co se s penězi stane, když se vybere víc, píšu níž.
 
+Z vašich darů jsem už zaplatil první očkování. Děkuju všem, kdo přispěli.
+
 ## Osobní transparentní účet
 
 {{ucet}}

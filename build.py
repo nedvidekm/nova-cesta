@@ -272,6 +272,16 @@ def kc(n):
     return f"{int(n):,}".replace(",", "\u00a0") + "\u00a0Kč"
 
 
+def vysledek_html(cfg, tridy="sbirka-vysledek", text=None):
+    """Věta o tom, na co už dary šly (web.json → podpora.vysledek), od data vysledek_od v 18:00 Praha."""
+    p = cfg.get("podpora") or {}
+    if not p.get("vysledek"):
+        return ""
+    if p.get("vysledek_od") and dt.datetime.now(PRAHA) < dt.datetime.fromisoformat(p["vysledek_od"] + "T" + VYDANI_V).replace(tzinfo=PRAHA):
+        return ""
+    return f'<p class="{tridy}">{spojky(e(text or p["vysledek"]))}</p>'
+
+
 def stav_sbirky_html(cfg):
     """Teploměr sbírky: kolik je na transparentním účtu z cíle (ručně ve web.json → podpora)."""
     p = cfg.get("podpora") or {}
@@ -344,6 +354,7 @@ def odber_html(cfg, pre=None):
     if pre is not None:
         podpora = f"""<p>Tenhle blog píšu, abych na cestě nebyl sám. Pomůže mi, když budete číst dál, pošlete článek někomu, koho by mohl zajímat, nebo když na cestu přispějete. Stovka udělá radost stejně jako tisícovka.</p>
     {stav_sbirky_html(cfg)}
+    {vysledek_html(cfg)}
     <p class="vyzva-akce"><a class="tlacitko" href="{pre}podporit/">Podpořit cestu</a></p>
     <h3 class="odber-mezi">Nový článek e-mailem</h3>
 """
@@ -527,7 +538,7 @@ def main():
         obsah = f"""<article class="wrap">
   <h1>{spojky(e(s['nazev']))}</h1>
   {foto}
-  {md_na_html(telo, pre).replace("<p>{{stav_sbirky}}</p>", stav_sbirky_html(cfg)).replace("<p>{{ucet}}</p>", ucet_html(cfg))}
+  {md_na_html(telo, pre).replace("<p>{{stav_sbirky}}</p>", stav_sbirky_html(cfg)).replace("<p>{{ucet}}</p>", ucet_html(cfg)).replace("<p>{{vysledek}}</p>", vysledek_html(cfg, tridy="", text=(cfg.get("podpora") or {}).get("vysledek", "") + " Děkuju všem, kdo přispěli.").replace(' class=""', ''))}
 </article>"""
         ld = None
         if s["slug"] == "o-mne":
@@ -659,6 +670,7 @@ def main():
   <h2 id="pomoc-nadpis">Jak můžete pomoct</h2>
   <p>Na cestu se připravuji už teď a peníze na ni začínám skládat taky už teď. Cíl je 100 000 Kč na letenky, očkování, pojištění a další výdaje. Na transparentním účtu bude vidět každá koruna, která přijde i odejde.</p>
   {stav_sbirky_html(cfg)}
+  {vysledek_html(cfg)}
   <ol class="pomoc-kroky">
     <li><b>Sledujte mě.</b> <a href="#odber">Přihlaste se k odběru</a> a nový článek vám přijde e-mailem.</li>
     <li><b>Pošlete blog dál.</b> Komukoli, koho by mohl zajímat.</li>

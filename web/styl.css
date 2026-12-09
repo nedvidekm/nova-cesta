@@ -226,6 +226,7 @@ footer .zamek img{display:block;width:120px;height:auto}
 .sbirka-pruh{height:14px;background:var(--soft);border:1px solid var(--rule)}
 .sbirka-pruh span{display:block;height:100%;background:var(--accent)}
 .sbirka-pozn{margin:6px 0 0;font-size:15px;color:var(--muted)}
+.sbirka-vysledek{margin:-6px 0 14px;font-size:15px;font-weight:600}
 .ucet{background:var(--soft);border-left:3px solid var(--accent);padding:14px 16px;margin:16px 0}
 .ucet p{margin:0 0 8px}.ucet p:last-child{margin-bottom:0}
 .ucet dl{margin:0 0 10px;display:grid;grid-template-columns:auto 1fr;gap:6px 14px;align-items:center}

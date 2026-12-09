@@ -342,8 +342,9 @@ def odber_html(cfg, pre=None):
     stav = "nahled" if NAHLED else ("ok" if cfg.get("odber_url") else "pripravuji")
     podpora = ""
     if pre is not None:
-        podpora = f"""<p>Tenhle blog píšu, abych na cestě nebyl sám. Pomůže mi, když budete číst dál, pošlete článek někomu, koho by mohl zajímat, nebo když na cestu přispějete.{(" " + spojky(e(cfg["podpora"]["vysledek"]))) if (cfg.get("podpora") or {}).get("vysledek") else ""} Stovka udělá radost stejně jako tisícovka.</p>
+        podpora = f"""<p>Tenhle blog píšu, abych na cestě nebyl sám. Pomůže mi, když budete číst dál, pošlete článek někomu, koho by mohl zajímat, nebo když na cestu přispějete. Stovka udělá radost stejně jako tisícovka.</p>
     {stav_sbirky_html(cfg)}
+    {('<p class="sbirka-vysledek">' + spojky(e(cfg["podpora"]["vysledek"])) + '</p>') if (cfg.get("podpora") or {}).get("vysledek") else ""}
     <p class="vyzva-akce"><a class="tlacitko" href="{pre}podporit/">Podpořit cestu</a></p>
     <h3 class="odber-mezi">Nový článek e-mailem</h3>
 """

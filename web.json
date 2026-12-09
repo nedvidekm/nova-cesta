@@ -16,42 +16,30 @@
   },
   "prave_resim": [
     {
-      "text": "Mám za sebou první očkování na cestu",
-      "clanek": "ockovani",
-      "do": "2026-12-03"
-    },
-    {
-      "text": "Napsal jsem o prvním kurzu v Ostravě",
-      "clanek": "vikend-1-ostrava",
-      "do": "2026-12-03"
-    },
-    {
-      "text": "Spustil jsem transparentní účet na cestu",
-      "stranka": "podporit",
-      "do": "2026-12-03"
-    },
-    {
       "text": "Rozdýchávám první očkování. Bolí mě obě ruce, takže zatím mávám jen opatrně",
       "clanek": "ockovani",
-      "od": "2026-12-03"
+      "od": "2026-12-03",
+      "do": "2026-12-10"
     },
     {
       "text": "Chystám se na druhý kurz v Praze: čeká mě filmový maraton, hromádka dopisů od dobrovolníků a výroba tajného vánočního dárku. Pšt!",
-      "od": "2026-12-03"
+      "od": "2026-12-03",
+      "do": "2026-12-10"
     },
     {
-      "text": "Zjišťuju, jak to bude se zdravotním pojištěním",
-      "clanek": "zdravotni-pojisteni",
-      "do": "2026-12-03"
+      "text": "Balím se na druhý víkendový kurz do Prahy. Tajný vánoční dárek vezu s sebou, piliny nechávám doma",
+      "clanek": "priprava-praha",
+      "od": "2026-12-10"
+    },
+    {
+      "text": "První očkování mám za sebou, ruce zase slouží. Druhé kolo injekcí mě čeká v lednu",
+      "clanek": "ockovani",
+      "od": "2026-12-10"
     },
     {
       "text": "Luštím, jak to bude se zdravotním pojištěním, když budu rok pryč. Zatím vede pojišťovna",
       "clanek": "zdravotni-pojisteni",
       "od": "2026-12-03"
-    },
-    {
-      "text": "Čekám na únor: dozvím se, jestli mě vyberou a kam pojedu",
-      "do": "2026-12-03"
     },
     {
       "text": "Odpočítávám do února: dozvím se, jestli mě vyberou a kam pojedu. Nehty si zatím nekoušu",

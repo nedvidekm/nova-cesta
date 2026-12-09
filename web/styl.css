@@ -223,11 +223,8 @@ footer .zamek img{display:block;width:120px;height:auto}
 .sbirka-cisla{margin:0 0 6px;font-family:var(--label);font-size:18px}
 .sbirka-cisla b{font-family:var(--display,inherit);font-size:28px;color:var(--accent-ink)}
 .sbirka-cisla span{color:var(--muted)}
-.sbirka-pruh{position:relative;height:14px;background:var(--soft);border:1px solid var(--rule)}
+.sbirka-pruh{height:14px;background:var(--soft);border:1px solid var(--rule)}
 .sbirka-pruh span{display:block;height:100%;background:var(--accent)}
-.sbirka-znacka{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--ink)}
-.sbirka-milnik{margin:6px 0 0;font-size:15px}
-.sbirka-milnik b{color:var(--ink)}
 .sbirka-pozn{margin:6px 0 0;font-size:15px;color:var(--muted)}
 .ucet{background:var(--soft);border-left:3px solid var(--accent);padding:14px 16px;margin:16px 0}
 .ucet p{margin:0 0 8px}.ucet p:last-child{margin-bottom:0}

@@ -100,11 +100,5 @@
     pruh.setAttribute('aria-label', 'Vybráno ' + txt + ' % z cíle ' + kc(cil));
     pruh.querySelector('span').style.width = (v ? Math.max(pct, 1) : 0) + '%';
     box.querySelector('.sbirka-pozn').textContent = 'Vybráno ' + txt + ' %' + datum;
-    var mil = box.querySelector('.sbirka-milnik');
-    if (mil) {
-      var mc = Number(mil.dataset.castka), mp = mil.dataset.popis || '';
-      mil.innerHTML = v >= mc ? '<b>Dílčí cíl ' + kc(mc) + ' ' + mp + ' je splněný.</b> Děkuju!'
-        : '<b>Nejbližší cíl: ' + kc(mc) + ' ' + mp + '.</b> Chybí ' + kc(mc - v) + '.';
-    }
   }).catch(function (x) { clearTimeout(casovac); zaloha(); nahlas(false, 0, String(x && x.message || x)); });
 })();

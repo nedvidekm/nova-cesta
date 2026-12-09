@@ -68,7 +68,8 @@
     "zprava": "DAR NA NOVE CESTE",
     "qr": "platba-qr-500.svg",
     "vypis_url": "https://ib.fio.cz/ib/transparent?a=2503652974",
-    "vysledek": "Z vašich darů jsem už zaplatil první očkování."
+    "vysledek": "Z vašich darů jsem už zaplatil první očkování.",
+    "vysledek_od": "2026-12-10"
   },
   "socialni": [
     {

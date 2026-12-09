@@ -19,7 +19,9 @@ Letenky, očkování, pojištění a další výdaje si budu hradit sám. Pokud 
 
 {{stav_sbirky}}
 
-Je to orientační cíl, ne strop. Co se s penězi stane, když se vybere víc, píšu níž.
+Je to orientační cíl, ne strop. Co se s penězi stane, když se vybere víc, píšu níž. Ten první, menší cíl je dojít do Velikonoc k 20 000 Kč.
+
+Z vašich darů jsem už zaplatil první očkování. Děkuju všem, kdo přispěli.
 
 ## Osobní transparentní účet
 

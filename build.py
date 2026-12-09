@@ -272,6 +272,13 @@ def kc(n):
     return f"{int(n):,}".replace(",", "\u00a0") + "\u00a0Kč"
 
 
+def milnik_text(vyb, m):
+    """Text dílčího cíle; stejnou logiku má odber.js."""
+    if vyb >= m["castka"]:
+        return f'<b>Dílčí cíl {kc(m["castka"])} {e(m.get("popis", ""))} je splněný.</b> Děkuju!'
+    return f'<b>Nejbližší cíl: {kc(m["castka"])} {e(m.get("popis", ""))}.</b> Chybí {kc(m["castka"] - vyb)}.'
+
+
 def stav_sbirky_html(cfg):
     """Teploměr sbírky: kolik je na transparentním účtu z cíle (ručně ve web.json → podpora)."""
     p = cfg.get("podpora") or {}
@@ -299,10 +306,19 @@ def stav_sbirky_html(cfg):
                 "b.querySelector('.sbirka-pruh span').style.width='0';"
                 "b.querySelector('.sbirka-pozn').textContent='Načítám aktuální stav účtu'})"
                 "(document.currentScript.previousElementSibling)</script>") if cfg.get("teplomer_url") else ""
+    # dílčí cíl s termínem (web.json → podpora.milnik): značka na teploměru a kolik do něj chybí
+    m = p.get("milnik") or {}
+    znacka = milnik = ""
+    if m.get("castka") and m["castka"] < cil:
+        mpos = m["castka"] * 100 / cil
+        znacka = f'<i class="sbirka-znacka" style="left:{mpos:.1f}%"></i>'
+        milnik = (f'<p class="sbirka-milnik" data-castka="{m["castka"]}" data-popis="{e(m.get("popis", ""))}">'
+                  f'{milnik_text(vyb, m)}</p>')
     return f"""<div class="sbirka" data-cil="{cil}" data-vybrano="{vyb}" data-url="{e(cfg.get('teplomer_url', ''))}">
   <p class="sbirka-cisla"><b>{kc(vyb)}</b> <span>z cíle {kc(cil)}</span></p>
-  <div class="sbirka-pruh" role="img" aria-label="Vybráno {pct_text} % z cíle {kc(cil)}"><span style="width:{max(pct, 1) if vyb else 0}%"></span></div>
+  <div class="sbirka-pruh" role="img" aria-label="Vybráno {pct_text} % z cíle {kc(cil)}"><span style="width:{max(pct, 1) if vyb else 0}%"></span>{znacka}</div>
   <p class="sbirka-pozn">Vybráno {pct_text} %{kdy}</p>
+  {milnik}
 </div>{nacitani}"""
 
 
@@ -342,7 +358,7 @@ def odber_html(cfg, pre=None):
     stav = "nahled" if NAHLED else ("ok" if cfg.get("odber_url") else "pripravuji")
     podpora = ""
     if pre is not None:
-        podpora = f"""<p>Tenhle blog píšu, abych na cestě nebyl sám. Pomůže mi, když budete číst dál, pošlete článek někomu, koho by mohl zajímat, nebo když na cestu přispějete. Stovka udělá radost stejně jako tisícovka.</p>
+        podpora = f"""<p>Tenhle blog píšu, abych na cestě nebyl sám. Pomůže mi, když budete číst dál, pošlete článek někomu, koho by mohl zajímat, nebo když na cestu přispějete. Stovka udělá radost stejně jako tisícovka.{(" " + spojky(e(cfg["podpora"]["vysledek"]))) if (cfg.get("podpora") or {}).get("vysledek") else ""}</p>
     {stav_sbirky_html(cfg)}
     <p class="vyzva-akce"><a class="tlacitko" href="{pre}podporit/">Podpořit cestu</a></p>
     <h3 class="odber-mezi">Nový článek e-mailem</h3>

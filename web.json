@@ -67,7 +67,13 @@
     "majitel": "Michal Nedvídek",
     "zprava": "DAR NA NOVE CESTE",
     "qr": "platba-qr-500.svg",
-    "vypis_url": "https://ib.fio.cz/ib/transparent?a=2503652974"
+    "vypis_url": "https://ib.fio.cz/ib/transparent?a=2503652974",
+    "milnik": {
+      "castka": 20000,
+      "popis": "do Velikonoc",
+      "datum": "2027-03-28"
+    },
+    "vysledek": "Z vašich darů jsem už zaplatil první očkování."
   },
   "socialni": [
     {

@@ -17,7 +17,12 @@
   "prave_resim": [
     {
       "text": "Balím se na druhý víkendový kurz do Prahy. Tajný vánoční dárek vezu s sebou, piliny nechávám doma",
-      "clanek": "priprava-praha"
+      "clanek": "priprava-praha",
+      "do": "2026-12-14"
+    },
+    {
+      "text": "Skládám článek o druhém kurzu v Praze. Ve čtvrtek ho pustím ven, ochutnávka s bílým slonem už je na webu",
+      "od": "2026-12-14"
     },
     {
       "text": "První očkování mám za sebou, ruce zase slouží. Druhé kolo injekcí mě čeká v lednu",
@@ -65,7 +70,8 @@
       },
       {
         "misto": "Praha",
-        "termin": "11.–13. 12. 2026"
+        "termin": "11.–13. 12. 2026",
+        "hotovo": true
       },
       {
         "misto": "Čučice",

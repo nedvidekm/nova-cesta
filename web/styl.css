@@ -262,3 +262,15 @@ article td:last-child,article th:last-child{text-align:right;white-space:nowrap}
 .box .sbirka{margin:6px 0 14px}
 .dalsi li.plan{display:block;padding-block:10px}.dalsi li.plan .nazev{display:block;line-height:1.25}.dalsi li.plan small{display:block;font-family:var(--label);font-size:15px;color:var(--muted);margin-top:4px}
 [id]{scroll-margin-top:72px}
+
+.pravidla{background:var(--soft);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:6px;padding:14px 18px;margin:26px 0;font-size:16px;line-height:1.5}
+.pravidla-nadpis,article .pravidla h2{font-family:var(--label);font-weight:600;font-size:15px;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);margin:0 0 8px;padding:0;border:0;line-height:1.3}
+article .pravidla h2{background:none;text-wrap:wrap}
+.pravidla ul{margin:0}.pravidla li{margin-bottom:6px}
+.pravidla-bok{display:none}
+@media (min-width:700px){
+  .pravidla-bok{display:block;float:right;width:320px;max-width:45%;margin:6px 0 18px 32px}
+  .pravidla-dole{display:none}
+  .pravidla-dole:target{display:block}
+  article:has(.pravidla-bok) h2{clear:none;display:flow-root}
+}
